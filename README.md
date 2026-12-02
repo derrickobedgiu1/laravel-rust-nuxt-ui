@@ -2,14 +2,27 @@
 
 A [Laravel for Rust](https://laravel.com/rust/docs) starter kit with a Vue frontend served through [Inertia](https://inertiajs.com), built with [Nuxt UI](https://ui.nuxt.com) and a neutral, shadcn-style theme (Geist font, black and white primary, `0.5rem` radius).
 
-It is the Rust counterpart of [laravel-nuxt-shadcn](https://github.com/derrickobedgiu1/laravel-nuxt-shadcn). The frontend is the same.
+It is the Rust counterpart of [laravel-nuxt-shadcn](https://github.com/derrickobedgiu1/laravel-nuxt-shadcn). The frontend is the same; the backend is written with Laravel for Rust's built-in authentication.
 
 ## Stack
 
-- **Backend:** Laravel for Rust 0.1
+- **Backend:** Laravel for Rust 0.1, with its built-in session auth, password resets, email verification and social login
 - **Frontend:** Vue 3 (Composition API), TypeScript, Inertia 3
-- **UI:** [Nuxt UI](https://ui.nuxt.com) 4 on Tailwind CSS 4, with Lucide icons through Iconify
+- **UI:** [Nuxt UI](https://ui.nuxt.com) 4 on Tailwind CSS 4, with Lucide and Simple Icons through Iconify
 - **Tooling:** Vite+ (`vp`) for build, lint and format, `cargo test` for feature tests, `cargo clippy` and `cargo fmt`
+
+## Features
+
+- Login and logout, with "remember me" and rate limiting
+- Registration
+- Email verification
+- Password reset
+- Social login with Google, GitHub and Microsoft (buttons appear for the providers you configure)
+- Settings: profile, password, appearance, delete account
+- Dashboard layout with a collapsible, resizable sidebar, following the Nuxt UI dashboard template
+- Light, dark and system colour modes
+
+Two-factor authentication and passkeys from the PHP kit are not included, because Laravel for Rust doesn't provide them yet.
 
 ## Requirements
 
@@ -29,13 +42,36 @@ laravel migrate
 laravel dev
 ```
 
-`laravel dev` starts the server, a queue worker and Vite. Then open `http://127.0.0.1:8000`.
+`laravel dev` starts the server, a queue worker (which sends the verification and password reset emails) and Vite. Then open `http://127.0.0.1:8000`.
 
 To rename the project, change `name` in the `[package]` section of `Cargo.toml`. The library stays named `app`.
 
 ## Database
 
 The kit uses Laravel for Rust's default, PostgreSQL. To use another database, follow the [database guide](https://laravel.com/rust/docs/database): swap the `database-postgres` feature in `Cargo.toml` for `database-mysql` or `database-sqlite`, and update `DB_CONNECTION` and `DATABASE_URL` in `.env`.
+
+## Social login
+
+Add the client ID and secret of each provider you want to `.env`:
+
+```ini
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+GITHUB_CLIENT_ID=
+GITHUB_CLIENT_SECRET=
+
+MICROSOFT_CLIENT_ID=
+MICROSOFT_CLIENT_SECRET=
+```
+
+The login and register pages show a button for each provider with a client ID. Register `{APP_URL}/auth/{provider}/callback` as the callback URL in each provider's console. The [social login guide](https://laravel.com/rust/docs/social-login) covers each provider's setup.
+
+People who sign up with a provider have no password. They can set one on the security settings page, and they don't need one to delete their account.
+
+## Routes on the frontend
+
+Laravel's Wayfinder doesn't exist for Rust, so `resources/js/routes/` holds small hand-written helpers in the same shape: `dashboard()` gives `{ url, method }` for a link, and `store.form()` gives `{ action, method }` for a `<Form>`. When you add or change a route in `src/routes/web.rs`, update the matching helper.
 
 ## Theming
 

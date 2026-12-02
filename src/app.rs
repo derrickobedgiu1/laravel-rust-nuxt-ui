@@ -1,5 +1,6 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::prelude::*;
+use laravel::validation::PasswordRule;
 use laravel::{Application, inertia, model};
 
 use crate::http::middleware::HandleInertiaRequests;
@@ -10,6 +11,11 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            if app.config().app.env.is_production() {
+                app.instance(PasswordRule::min(12).letters().mixed_case().numbers().symbols());
+            }
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })

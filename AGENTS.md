@@ -1,6 +1,6 @@
 # Laravel for Rust Application
 
-This is a full-stack Laravel for Rust application with an Inertia + Vue + TypeScript + Nuxt UI (Tailwind) frontend.
+This is a full-stack Laravel for Rust application with an Inertia + Vue + TypeScript + Nuxt UI (Tailwind) frontend. It ships with authentication: login, registration, password reset, email verification, social login (Google, GitHub, Microsoft), and profile/security/appearance settings.
 
 ## Project Layout
 
@@ -14,6 +14,7 @@ This is a full-stack Laravel for Rust application with an Inertia + Vue + TypeSc
 - `src/events/` & `src/listeners/` — Application events and listeners.
 - `database/migrations/` — SQL migrations.
 - `resources/js/pages/` — Inertia Vue page components.
+- `resources/js/routes/` — Hand-written route helpers that mirror `src/routes/web.rs`; update both together.
 - `tests/` — Feature and direct component tests (`#[laravel::test]`).
 
 ## Commands
