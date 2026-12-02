@@ -3,17 +3,29 @@
         "target": "ESNext",
         "module": "ESNext",
         "moduleResolution": "bundler",
-        "jsx": "react-jsx",
+        "lib": ["ESNext", "DOM", "DOM.Iterable"],
+        "jsx": "preserve",
+        "jsxImportSource": "vue",
+        "useDefineForClassFields": true,
         "strict": true,
         "noEmit": true,
         "isolatedModules": true,
         "esModuleInterop": true,
+        "resolveJsonModule": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "types": ["vite/client", "node", "@vgpu/wgsl/wgsl-types"],
+        "types": ["vite/client", "node"],
         "paths": {
+            "#build/ui/*": ["./node_modules/.nuxt-ui/ui/*"],
             "@/*": ["./resources/js/*"]
         }
     },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx", "vite.config.ts"]
+    "include": [
+        "resources/js/**/*.ts",
+        "resources/js/**/*.d.ts",
+        "resources/js/**/*.vue",
+        "auto-imports.d.ts",
+        "components.d.ts",
+        "vite.config.ts"
+    ]
 }

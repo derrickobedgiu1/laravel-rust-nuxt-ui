@@ -1,5 +1,8 @@
-use laravel::inertia::{self, Page, props};
+use laravel::head::{self, Head};
+use laravel::inertia::{self, Page};
 
 pub async fn show() -> Page {
-    inertia::render("Welcome", props! { laravelVersion => laravel::VERSION })
+    head::merge(Head::new().title("Welcome"));
+
+    inertia::render("Welcome", ())
 }
