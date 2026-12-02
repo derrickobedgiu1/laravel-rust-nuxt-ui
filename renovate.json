@@ -1,0 +1,22 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended", "schedule:weekly", "group:allNonMajor"],
+    "prHourlyLimit": 0,
+    "prConcurrentLimit": 0,
+    "timezone": "Africa/Kampala",
+    "minimumReleaseAge": "5 days",
+    "rangeStrategy": "bump",
+
+    "vulnerabilityAlerts": {
+        "schedule": [],
+        "minimumReleaseAge": null
+    },
+
+    "packageRules": [
+        {
+            "matchDepTypes": ["engines"],
+            "matchDepNames": ["node"],
+            "enabled": false
+        }
+    ]
+}
