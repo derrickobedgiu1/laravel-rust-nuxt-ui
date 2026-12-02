@@ -2,8 +2,8 @@
 import { Form } from '@inertiajs/vue3';
 import TextInput from '@/components/TextInput.vue';
 import TextLink from '@/components/TextLink.vue';
-import { login } from '@/routes';
-import { email } from '@/routes/password';
+import passwordResetLink from '@/actions/auth/password_reset_link';
+import session from '@/actions/auth/session';
 
 defineOptions({
     layout: {
@@ -28,7 +28,7 @@ defineProps<{
 
     <div class="space-y-6">
         <Form
-            v-bind="email.form()"
+            v-bind="passwordResetLink.store.form()"
             v-slot="{ errors, processing }"
             class="space-y-6"
         >
@@ -53,7 +53,7 @@ defineProps<{
 
         <div class="space-x-1 text-center text-sm text-muted">
             <span>Or, return to</span>
-            <TextLink :href="login()">log in</TextLink>
+            <TextLink :href="session.create()">log in</TextLink>
         </div>
     </div>
 </template>

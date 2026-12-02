@@ -7,7 +7,7 @@ import UserMenu from '@/components/UserMenu.vue';
 import { useNavigationItems } from '@/composables/useNavigationItems';
 import { toUrl } from '@/lib/url';
 import { footerNavItems, mainNavItems } from '@/lib/navigation';
-import { dashboard } from '@/routes';
+import dashboard from '@/actions/dashboard';
 
 const { toMenuItems } = useNavigationItems();
 
@@ -23,7 +23,10 @@ const externalItems = computed<NavigationMenuItem[]>(() =>
     <div>
         <UHeader toggle-side="left" :ui="{ container: 'max-w-7xl' }">
             <template #left>
-                <Link :href="dashboard()" class="flex items-center gap-x-2">
+                <Link
+                    :href="dashboard.show()"
+                    class="flex items-center gap-x-2"
+                >
                     <AppLogo />
                 </Link>
             </template>

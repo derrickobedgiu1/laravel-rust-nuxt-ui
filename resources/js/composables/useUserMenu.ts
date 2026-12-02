@@ -2,8 +2,8 @@ import { router, usePage } from '@inertiajs/vue3';
 import type { DropdownMenuItem } from '@nuxt/ui';
 import { computed } from 'vue';
 import { getInitials } from '@/composables/useInitials';
-import { logout } from '@/routes';
-import { edit } from '@/routes/profile';
+import session from '@/actions/auth/session';
+import profile from '@/actions/settings/profile';
 import { toUrl } from '@/lib/url';
 
 export function useUserMenu() {
@@ -29,7 +29,7 @@ export function useUserMenu() {
             {
                 label: 'Settings',
                 icon: 'i-lucide-settings',
-                to: toUrl(edit()),
+                to: toUrl(profile.edit()),
             },
         ],
         [
@@ -38,7 +38,7 @@ export function useUserMenu() {
                 icon: 'i-lucide-log-out',
                 onSelect: () => {
                     router.flushAll();
-                    router.visit(logout());
+                    router.visit(session.destroy());
                 },
             },
         ],

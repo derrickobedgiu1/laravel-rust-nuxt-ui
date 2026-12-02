@@ -4,9 +4,9 @@ import TextInput from '@/components/TextInput.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import SocialLogin from '@/components/SocialLogin.vue';
 import TextLink from '@/components/TextLink.vue';
-import { login } from '@/routes';
-import { store } from '@/routes/register';
-import type { SocialProvider } from '@/routes/social';
+import registration from '@/actions/auth/registration';
+import session from '@/actions/auth/session';
+import type { SocialProvider } from '@/types';
 
 defineProps<{
     passwordRules: string;
@@ -25,7 +25,7 @@ defineOptions({
     <SocialLogin :providers="socialProviders" />
 
     <Form
-        v-bind="store.form()"
+        v-bind="registration.store.form()"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"
         class="flex flex-col gap-6"
@@ -87,7 +87,7 @@ defineOptions({
 
         <div class="text-center text-sm text-muted">
             Already have an account?
-            <TextLink :href="login()">Log in</TextLink>
+            <TextLink :href="session.create()">Log in</TextLink>
         </div>
     </Form>
 </template>

@@ -6,7 +6,7 @@ import AppLogo from '@/components/AppLogo.vue';
 import UserMenu from '@/components/UserMenu.vue';
 import { useNavigationItems } from '@/composables/useNavigationItems';
 import { footerNavItems, mainNavItems } from '@/lib/navigation';
-import { dashboard } from '@/routes';
+import dashboard from '@/actions/dashboard';
 
 const open = ref(false);
 
@@ -36,7 +36,7 @@ const footerItems = computed<NavigationMenuItem[]>(() =>
     >
         <template #header="{ collapsed }">
             <Link
-                :href="dashboard()"
+                :href="dashboard.show()"
                 class="flex min-w-0 items-center rounded-md p-1 hover:bg-elevated"
                 :class="{ 'mx-auto': collapsed }"
                 @click="close"

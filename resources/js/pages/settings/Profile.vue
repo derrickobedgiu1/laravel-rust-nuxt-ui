@@ -3,8 +3,8 @@ import { Form, Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import TextInput from '@/components/TextInput.vue';
 import DeleteUser from '@/components/DeleteUser.vue';
-import { update } from '@/routes/profile';
-import { send } from '@/routes/verification';
+import emailVerificationNotification from '@/actions/auth/email_verification_notification';
+import profile from '@/actions/settings/profile';
 
 defineProps<{
     mustVerifyEmail: boolean;
@@ -24,7 +24,7 @@ const user = computed(() => page.props.auth.user);
         variant="subtle"
     >
         <Form
-            v-bind="update.form()"
+            v-bind="profile.update.form()"
             class="space-y-6"
             v-slot="{ errors, processing }"
         >
@@ -53,7 +53,7 @@ const user = computed(() => page.props.auth.user);
                 <p class="-mt-4 text-sm text-muted">
                     Your email address is unverified.
                     <Link
-                        :href="send()"
+                        :href="emailVerificationNotification.store()"
                         as="button"
                         class="decoration-accented text-highlighted underline underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current"
                     >

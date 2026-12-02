@@ -14,7 +14,7 @@ Consult `<docs>/inertia.md` (via `.agents/skills/writing-laravel-rust-apps/scrip
 - `resources/js/pages/Error.vue` — Custom Inertia error page.
 - `resources/js/layouts/` — `RootLayout` (wraps `<UApp>`), `AppLayout` (dashboard sidebar), `AuthLayout`, and the settings layout.
 - `resources/js/components/` — Shared components such as `TextInput`, `PasswordInput`, `TextLink`, `SocialLogin`.
-- `resources/js/routes/` — Hand-written route helpers (`dashboard()`, `store.form()`, `edit().url`) mirroring `src/routes/web.rs`. When you add or move a route, update the matching helper.
+- `resources/js/actions/` — Generated route helpers, one file per handler module: `app::http::handlers::settings::profile::update` becomes `profile.update` in `@/actions/settings/profile`. Call `profile.edit()` for a `<Link :href>`, `profile.edit.url()` for a `to` prop, and `profile.update.form()` for `<Form v-bind>`. Route parameters become arguments (`newPassword.create(token)`). Never edit these files; run `npm run routes:generate` after changing routes and commit the result.
 - `resources/views/app.html` — Root HTML template.
 - `resources/css/app.css` — Tailwind CSS v4 and Nuxt UI theme tokens.
 - `src/http/middleware/handle_inertia_requests.rs` — Shared props (`name`, `auth.user`, `status`), error page, and history encryption.
@@ -34,6 +34,7 @@ Put reusable components in `resources/js/components/`, layouts in `resources/js/
 ## Vue, Nuxt UI, Inertia v3 & Tailwind v4 Conventions
 
 - Use `<script setup lang="ts">` and type every page's props with `defineProps<{ ... }>()` to match the Rust `props! { ... }` payload.
+- Never hard-code internal URLs; always use a helper from `@/actions` so a removed route fails the typecheck.
 - Use Inertia's `<Link>` (or a Nuxt UI component with `to`, which renders an Inertia link because the Vite plugin sets `router: 'inertia'`) for internal links. Use `external` for links that must leave the app with a full page load, such as social login redirects.
 - Prefer Inertia's `<Form v-bind="store.form()">` with its `v-slot="{ errors, processing }"` for submissions, wrapping inputs in `<UFormField :error="errors.field">`. Use `useForm` only when you need programmatic control.
 - Inputs inside `<Form>` are uncontrolled; use the `TextInput` and `PasswordInput` components, which keep their value across re-renders.

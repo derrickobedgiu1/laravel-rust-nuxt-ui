@@ -1,10 +1,10 @@
-import { dashboard } from '@/routes';
+import dashboard from '@/actions/dashboard';
 import type { NavItem } from '@/types';
 
 export const mainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
-        href: dashboard(),
+        href: dashboard.show(),
         icon: 'i-lucide-layout-grid',
     },
 ];

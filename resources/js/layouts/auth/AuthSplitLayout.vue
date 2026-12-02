@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import { home } from '@/routes';
+import welcome from '@/actions/welcome';
 
 const page = usePage();
 const name = page.props.name;
@@ -20,7 +20,7 @@ defineProps<{
             class="relative hidden h-full flex-col bg-inverted p-10 text-inverted lg:flex"
         >
             <Link
-                :href="home()"
+                :href="welcome.show()"
                 class="relative z-20 flex items-center text-lg font-medium"
             >
                 <AppLogoIcon class="mr-2 size-8 fill-current" />

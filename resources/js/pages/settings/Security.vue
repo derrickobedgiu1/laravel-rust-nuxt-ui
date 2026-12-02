@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import PasswordInput from '@/components/PasswordInput.vue';
-import { update } from '@/routes/security';
+import security from '@/actions/settings/security';
 
 defineProps<{
     passwordRules: string;
@@ -22,7 +22,7 @@ defineProps<{
         variant="subtle"
     >
         <Form
-            v-bind="update.form()"
+            v-bind="security.update.form()"
             :options="{
                 preserveScroll: true,
             }"
