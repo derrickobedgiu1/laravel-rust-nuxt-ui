@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { usePage } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
+import dashboard from '@/actions/dashboard';
+import registration from '@/actions/auth/registration';
+import session from '@/actions/auth/session';
 
 const page = usePage();
 </script>
@@ -17,6 +20,27 @@ const page = usePage();
 
             <nav class="flex items-center gap-2">
                 <UColorModeButton />
+                <UButton
+                    v-if="page.props.auth.user"
+                    :to="dashboard.show.url()"
+                    label="Dashboard"
+                    color="neutral"
+                    variant="outline"
+                />
+                <template v-else>
+                    <UButton
+                        :to="session.create.url()"
+                        label="Log in"
+                        color="neutral"
+                        variant="ghost"
+                    />
+                    <UButton
+                        :to="registration.create.url()"
+                        label="Register"
+                        color="neutral"
+                        variant="outline"
+                    />
+                </template>
             </nav>
         </header>
 
