@@ -1,10 +1,16 @@
 import '../css/app.css';
-import { createInertiaApp, router } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/vue3';
+import ui from '@nuxt/ui/vue-plugin';
+import RootLayout from '@/layouts/RootLayout.vue';
 
 void createInertiaApp({
     serverHead: true,
+    layout: () => RootLayout,
+    withApp: (app) => {
+        app.use(ui);
+    },
     progress: {
-        color: '#F53003',
+        color: '#4B5563',
     },
 });
 

@@ -1,7 +1,8 @@
 use laravel::foundation::ApplicationBuilder;
+use laravel::prelude::*;
 use laravel::{Application, inertia, model};
 
-use crate::http::middleware::{HandleInertiaRequests, example_middleware};
+use crate::http::middleware::HandleInertiaRequests;
 use crate::models::User;
 use crate::routes;
 
@@ -19,10 +20,21 @@ pub fn configure() -> ApplicationBuilder {
                 .channels(routes::channels::routes)
                 .health("/up");
         })
+        .with_errors(|errors, _| {
+            errors.respond(|response, _error, request| {
+                if response.status() == 419 && request.header("X-Inertia").is_some() {
+                    return Redirect::back()
+                        .status(303)
+                        .with("status", "The page expired. Please try again.")
+                        .into_response();
+                }
+
+                response
+            });
+        })
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
-                web.append(inertia::middleware(HandleInertiaRequests))
-                    .append(example_middleware);
+                web.append(inertia::middleware(HandleInertiaRequests));
             });
         })
 }
