@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { Form } from '@inertiajs/vue3';
 import TextLink from '@/components/TextLink.vue';
-import { logout } from '@/routes';
-import { send } from '@/routes/verification';
+import emailVerificationNotification from '@/actions/auth/email_verification_notification';
+import session from '@/actions/auth/session';
 
 defineOptions({
     layout: {
@@ -34,7 +34,7 @@ defineProps<{
     />
 
     <Form
-        v-bind="send.form()"
+        v-bind="emailVerificationNotification.store.form()"
         class="space-y-6 text-center"
         v-slot="{ processing }"
     >
@@ -46,7 +46,11 @@ defineProps<{
             :loading="processing"
         />
 
-        <TextLink :href="logout()" as="button" class="mx-auto block text-sm">
+        <TextLink
+            :href="session.destroy()"
+            as="button"
+            class="mx-auto block text-sm"
+        >
             Log out
         </TextLink>
     </Form>

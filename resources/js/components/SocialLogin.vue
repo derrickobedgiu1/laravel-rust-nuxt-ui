@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { redirect } from '@/routes/social';
-import type { SocialProvider } from '@/routes/social';
+import socialRedirect from '@/actions/auth/social_redirect';
+import type { SocialProvider } from '@/types';
 
 defineProps<{
     providers: SocialProvider[];
@@ -23,7 +23,7 @@ const labels: Record<SocialProvider, { label: string; icon: string }> = {
             <UButton
                 v-for="provider in providers"
                 :key="provider"
-                :to="redirect(provider)"
+                :to="socialRedirect.show.url(provider)"
                 external
                 :label="labels[provider].label"
                 :icon="labels[provider].icon"

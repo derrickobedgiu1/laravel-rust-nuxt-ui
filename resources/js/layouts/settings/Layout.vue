@@ -4,25 +4,25 @@ import { computed } from 'vue';
 import AppPanel from '@/components/AppPanel.vue';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/url';
-import { edit as editAppearance } from '@/routes/appearance';
-import { edit as editProfile } from '@/routes/profile';
-import { edit as editSecurity } from '@/routes/security';
+import appearance from '@/actions/settings/appearance';
+import profile from '@/actions/settings/profile';
+import security from '@/actions/settings/security';
 import type { NavItem } from '@/types';
 
 const settingsNavItems: NavItem[] = [
     {
         title: 'Profile',
-        href: editProfile(),
+        href: profile.edit(),
         icon: 'i-lucide-user',
     },
     {
         title: 'Security',
-        href: editSecurity(),
+        href: security.edit(),
         icon: 'i-lucide-shield',
     },
     {
         title: 'Appearance',
-        href: editAppearance(),
+        href: appearance.edit(),
         icon: 'i-lucide-palette',
     },
 ];

@@ -71,7 +71,21 @@ People who sign up with a provider have no password. They can set one on the sec
 
 ## Routes on the frontend
 
-Laravel's Wayfinder doesn't exist for Rust, so `resources/js/routes/` holds small hand-written helpers in the same shape: `dashboard()` gives `{ url, method }` for a link, and `store.form()` gives `{ action, method }` for a `<Form>`. When you add or change a route in `src/routes/web.rs`, update the matching helper.
+Laravel's Wayfinder doesn't exist for Rust, so a small Vite plugin in `vite.config.ts` plays its part. It reads `laravel route:list --json` and writes a helper for each route handler to `resources/js/actions/`, one file per handler module:
+
+```ts
+import newPassword from '@/actions/auth/new_password';
+import profile from '@/actions/settings/profile';
+
+profile.edit(); // { url: '/settings/profile', method: 'get' }
+profile.update.form(); // { action: '/settings/profile', method: 'patch' }
+newPassword.create.url(token); // '/reset-password/abc123'
+```
+
+- While `laravel dev` runs, the helpers regenerate whenever you change `src/routes/` or `src/http/handlers/`.
+- Run `npm run routes:generate` to regenerate them yourself.
+- The helpers are committed, and CI fails if they're out of date.
+- Removing a route that the frontend still uses fails `npm run types:check` and `npm run build`.
 
 ## Theming
 

@@ -2,7 +2,7 @@
 import { Form } from '@inertiajs/vue3';
 import { useTemplateRef } from 'vue';
 import PasswordInput from '@/components/PasswordInput.vue';
-import { destroy } from '@/routes/profile';
+import profile from '@/actions/settings/profile';
 
 defineProps<{
     hasPassword: boolean;
@@ -33,7 +33,7 @@ const passwordInput = useTemplateRef('passwordInput');
 
                     <template #content="{ close }">
                         <Form
-                            v-bind="destroy.form()"
+                            v-bind="profile.destroy.form()"
                             reset-on-success
                             @error="() => passwordInput?.focus()"
                             :options="{

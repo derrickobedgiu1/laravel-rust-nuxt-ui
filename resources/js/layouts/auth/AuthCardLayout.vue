@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
-import { home } from '@/routes';
+import welcome from '@/actions/welcome';
 
 defineProps<{
     title?: string;
@@ -15,7 +15,7 @@ defineProps<{
     >
         <div class="flex w-full max-w-md flex-col gap-6">
             <Link
-                :href="home()"
+                :href="welcome.show()"
                 class="flex items-center gap-2 self-center font-medium"
             >
                 <AppLogoIcon class="size-9 fill-current text-highlighted" />

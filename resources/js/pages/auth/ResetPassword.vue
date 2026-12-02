@@ -2,7 +2,7 @@
 import { Form } from '@inertiajs/vue3';
 import { ref } from 'vue';
 import PasswordInput from '@/components/PasswordInput.vue';
-import { update } from '@/routes/password';
+import newPassword from '@/actions/auth/new_password';
 
 defineOptions({
     layout: {
@@ -22,7 +22,7 @@ const inputEmail = ref(props.email);
 
 <template>
     <Form
-        v-bind="update.form()"
+        v-bind="newPassword.store.form()"
         :transform="(data) => ({ ...data, token, email })"
         :reset-on-success="['password', 'password_confirmation']"
         v-slot="{ errors, processing }"

@@ -4,10 +4,10 @@ import TextInput from '@/components/TextInput.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
 import SocialLogin from '@/components/SocialLogin.vue';
 import TextLink from '@/components/TextLink.vue';
-import { register } from '@/routes';
-import { store } from '@/routes/login';
-import { request } from '@/routes/password';
-import type { SocialProvider } from '@/routes/social';
+import passwordResetLink from '@/actions/auth/password_reset_link';
+import registration from '@/actions/auth/registration';
+import session from '@/actions/auth/session';
+import type { SocialProvider } from '@/types';
 
 defineOptions({
     layout: {
@@ -35,7 +35,7 @@ defineProps<{
     <SocialLogin :providers="socialProviders" />
 
     <Form
-        v-bind="store.form()"
+        v-bind="session.store.form()"
         :reset-on-success="['password']"
         v-slot="{ errors, processing }"
         class="flex flex-col gap-6"
@@ -54,7 +54,10 @@ defineProps<{
 
             <UFormField label="Password" :error="errors.password">
                 <template v-if="canResetPassword" #hint>
-                    <TextLink :href="request()" class="text-sm">
+                    <TextLink
+                        :href="passwordResetLink.create()"
+                        class="text-sm"
+                    >
                         Forgot your password?
                     </TextLink>
                 </template>
@@ -80,7 +83,7 @@ defineProps<{
 
         <div class="text-center text-sm text-muted">
             Don't have an account?
-            <TextLink :href="register()">Sign up</TextLink>
+            <TextLink :href="registration.create()">Sign up</TextLink>
         </div>
     </Form>
 </template>
