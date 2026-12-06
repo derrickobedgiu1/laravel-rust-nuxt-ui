@@ -15,25 +15,25 @@
         "routes:generate": "node vite.config.ts"
     },
     "dependencies": {
-        "@iconify-json/lucide": "^1.2.143",
-        "@iconify-json/simple-icons": "^1.2.0",
-        "@inertiajs/vite": "^3.9.1",
-        "@inertiajs/vue3": "^3.9.1",
-        "@nuxt/ui": "^4.11.3",
+        "@iconify-json/lucide": "^1.2.163",
+        "@iconify-json/simple-icons": "^1.2.105",
+        "@inertiajs/vite": "^3.11.0",
+        "@inertiajs/vue3": "^3.11.0",
+        "@nuxt/ui": "^4.13.1",
         "@vueuse/core": "^14.4.0",
-        "tailwindcss": "^4.3.3",
+        "tailwindcss": "^4.3.5",
         "typescript": "^5.9.3",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vue": "^3.5.44"
+        "vue": "^3.5.46"
     },
     "devDependencies": {
-        "@types/node": "^22.13.5",
-        "@vitejs/plugin-vue": "^6.0.10",
-        "concurrently": "^10.0.6",
-        "laravel-vite-plugin": "^3.2.0",
-        "nodemon": "3.1.11",
+        "@types/node": "^22.20.7",
+        "@vitejs/plugin-vue": "^6.1.0",
+        "concurrently": "^10.0.7",
+        "laravel-vite-plugin": "^3.2.1",
+        "nodemon": "3.1.14",
         "vite-plus": "1.8.0",
-        "vue-tsc": "^3.3.13"
+        "vue-tsc": "^3.3.14"
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
